@@ -70,6 +70,8 @@ router.get("/admin", async (req, res) => {
   }
 });
 
+router.get("/admin/login", (req, res) => res.redirect("/admin"));
+
 router.post("/admin/login", (req, res) => {
   if (!PASSWORD) {
     return res.render("admin", {

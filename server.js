@@ -138,6 +138,7 @@ async function bootstrap() {
     await siteContent.loadFromDb();
   } catch (err) {
     console.error("Database init failed:", err);
+    if (err && err.code) console.error("DB error code:", err.code);
   }
   if (require.main === module) {
     app.listen(PORT, () => {

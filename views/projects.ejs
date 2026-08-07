@@ -1,0 +1,59 @@
+<%- include('partials/head', { pageTitle: 'Projects' }) %>
+<%- include('partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Our work</span>
+      <h1 class="page-title">Selected <span class="gradient-text">Projects</span></h1>
+      <p class="page-sub">A look at the products we've designed and built for startups and growing businesses.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="projects-grid">
+        <% projects.forEach(function (p) { %>
+          <div class="project-card card-hover">
+            <a href="/project/<%= p.id %>" class="project-thumb" style="background: linear-gradient(135deg, <%= p.color %>22, transparent 60%), radial-gradient(circle at 80% 20%, <%= p.color %>33, transparent 50%);">
+              <div class="project-thumb-inner">
+                <span class="thumb-emoji">
+                  <% if (p.id === 'finloom') { %>📈<% } %>
+                  <% if (p.id === 'shopgrid') { %>🛒<% } %>
+                  <% if (p.id === 'meditrack') { %>🏥<% } %>
+                  <% if (p.id === 'evently') { %>🎟️<% } %>
+                  <% if (p.id === 'cargoflow') { %>🚚<% } %>
+                  <% if (p.id === 'brightlearn') { %>🎓<% } %>
+                </span>
+                <span class="thumb-brand"><%= p.title %></span>
+              </div>
+            </a>
+            <div class="project-body">
+              <span class="project-category"><%= p.category %></span>
+              <h3><a href="/project/<%= p.id %>" class="project-title-link"><%= p.title %></a></h3>
+              <p><%= p.subtitle %></p>
+              <div class="project-actions">
+                <a href="/project/<%= p.id %>" class="project-link">Case study →</a>
+                <a href="/demos/<%= p.id %>" class="project-link demo-link">Live demo ↗</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="cta-inline">
+        <div>
+          <h2>Want results like these?</h2>
+          <p>Your next great product could be right here on this page.</p>
+        </div>
+        <a href="/contact" class="btn btn-primary">Start your project</a>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</main>

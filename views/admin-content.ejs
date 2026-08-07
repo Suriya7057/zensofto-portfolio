@@ -1,0 +1,351 @@
+<%
+  // ----- EJS helpers: build field HTML as strings (values escaped) -----
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fld(label, name, val, opts) {
+    opts = opts || {};
+    var type = opts.type || "text";
+    var cls = opts.wide ? " setting-field-wide" : "";
+    var attrs = opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "";
+    attrs += opts.list ? ' list="' + esc(opts.list) + '"' : "";
+    var labelHtml = '<label>' + esc(label) + '</label>';
+    if (type === "textarea") {
+      return '<div class="setting-field' + cls + '">' + labelHtml +
+        '<textarea data-field="' + esc(name) + '" rows="' + (opts.rows || 2) + '">' + esc(val) + '</textarea></div>';
+    }
+    return '<div class="setting-field' + cls + '">' + labelHtml +
+      '<input type="' + type + '" data-field="' + esc(name) + '" value="' + esc(val) + '"' + attrs + '></div>';
+  }
+  function arrf(label, name, items) {
+    items = items || [];
+    var h = '<div class="setting-field setting-field-wide"><label>' + esc(label) + '</label>' +
+      '<div class="array-box" data-array-field="' + esc(name) + '">';
+    items.forEach(function (it) {
+      h += '<div class="array-row"><input type="text" data-array-value="' + esc(it) + '">' +
+        '<button type="button" class="array-remove" title="Remove">&times;</button></div>';
+    });
+    h += '</div><button type="button" class="array-add btn btn-sm btn-ghost">+ Add</button></div>';
+    return h;
+  }
+  function itemHTML(fields) {
+    return '<div class="list-item"><div class="item-head"><strong class="item-title"></strong>' +
+      '<button type="button" class="item-remove">Remove</button></div>' +
+      '<div class="setting-grid item-grid">' + fields + '</div></div>';
+  }
+  function listHTML(items, fn) {
+    return items.map(function (it) { return itemHTML(fn(it)); }).join("");
+  }
+  // Reusable blank-item templates for the "Add" buttons
+  var tmpl_services = itemHTML(
+    fld("Icon", "icon", "", { list: "icon-service" }) +
+    fld("Title", "title", "") + fld("Tagline", "tagline", "") +
+    fld("ID (URL slug)", "id", "", { ph: "auto-generated from title if blank" }) +
+    fld("Description", "description", "", { type: "textarea", rows: 3, wide: true }) +
+    arrf("Features", "features", [])
+  );
+  var tmpl_projects = itemHTML(
+    fld("Title", "title", "") + fld("Category", "category", "") + fld("Subtitle", "subtitle", "") +
+    fld("ID (URL slug)", "id", "", { ph: "e.g. finloom" }) +
+    fld("Accent color", "color", "", { ph: "#10b981", list: "color-presets" }) +
+    fld("Link (url)", "url", "") +
+    fld("Description", "description", "", { type: "textarea", rows: 4, wide: true }) +
+    arrf("Stack", "stack", []) + arrf("Highlights", "highlights", [])
+  );
+  var tmpl_testimonials = itemHTML(
+    fld("Project ID", "projectId", "", { ph: "e.g. finloom" }) +
+    fld("Project name", "projectName", "") + fld("Name", "name", "") + fld("Role", "role", "") +
+    fld("Quote", "quote", "", { type: "textarea", rows: 4, wide: true })
+  );
+  var tmpl_techStack = itemHTML(fld("Name", "name", "") + fld("Icon", "icon", "", { ph: "optional" }));
+  var tmpl_whyUs = itemHTML(
+    fld("Icon", "icon", "", { list: "icon-whyus" }) +
+    fld("Title", "title", "") + fld("Description", "description", "", { wide: true })
+  );
+  var tmpl_processSteps = itemHTML(
+    fld("Number", "number", "", { ph: "01" }) + fld("Title", "title", "") +
+    fld("Description", "description", "", { wide: true })
+  );
+%>
+<%- include("partials/head", { pageTitle: "Content" }) %>
+<%- include("partials/admin-topbar", { activeTab: "content" }) %>
+
+<main class="container admin-wrap admin-settings admin-content">
+  <div class="admin-head">
+    <div>
+      <span class="admin-eyebrow">Content</span>
+      <h1>Site content</h1>
+      <p class="admin-head-sub">Everything on the site you can edit without touching code. Use <strong>Remove</strong> to delete an item and <strong>+ Add</strong> to create a new one.</p>
+    </div>
+  </div>
+
+  <div id="content-status" class="admin-status" style="display:none"></div>
+
+  <form id="content-form" class="admin-card" novalidate>
+    <section class="setting-block">
+      <h2>Services</h2>
+      <p class="setting-hint">Shown on the home page, services page and the contact form dropdown.</p>
+      <div class="content-list" data-section="services">
+        <%- listHTML(content.services, function (s) {
+          return fld("Icon", "icon", s.icon, { list: "icon-service", ph: "globe / smartphone / pen / layers / cloud / brain" }) +
+            fld("Title", "title", s.title) +
+            fld("Tagline", "tagline", s.tagline) +
+            fld("ID (URL slug)", "id", s.id, { ph: "auto-generated from title if blank" }) +
+            fld("Description", "description", s.description, { type: "textarea", rows: 3, wide: true }) +
+            arrf("Features", "features", s.features);
+        }) %>
+      </div>
+      <datalist id="icon-service">
+        <option value="globe"></option><option value="smartphone"></option><option value="pen"></option>
+        <option value="layers"></option><option value="cloud"></option><option value="brain"></option>
+      </datalist>
+      <button type="button" class="btn btn-ghost" data-add="services">+ Add service</button>
+      <template id="tmpl-services"><%- tmpl_services %></template>
+    </section>
+
+    <section class="setting-block">
+      <h2>Projects</h2>
+      <p class="setting-hint">Each project links to a case-study page at <code>/project/&lt;id&gt;</code> and a live demo at <code>/demos/&lt;id&gt;</code>.</p>
+      <div class="content-list" data-section="projects">
+        <%- listHTML(content.projects, function (p) {
+          return fld("Title", "title", p.title) +
+            fld("Category", "category", p.category) +
+            fld("Subtitle", "subtitle", p.subtitle) +
+            fld("ID (URL slug)", "id", p.id, { ph: "e.g. finloom" }) +
+            fld("Accent color", "color", p.color, { ph: "#10b981", list: "color-presets" }) +
+            fld("Link (url)", "url", p.url) +
+            fld("Description", "description", p.description, { type: "textarea", rows: 4, wide: true }) +
+            arrf("Stack", "stack", p.stack) +
+            arrf("Highlights", "highlights", p.highlights);
+        }) %>
+      </div>
+      <datalist id="color-presets">
+        <option value="#10b981"></option><option value="#f59e0b"></option><option value="#3b82f6"></option>
+        <option value="#8b5cf6"></option><option value="#06b6d4"></option><option value="#ef4444"></option>
+      </datalist>
+      <button type="button" class="btn btn-ghost" data-add="projects">+ Add project</button>
+      <template id="tmpl-projects"><%- tmpl_projects %></template>
+    </section>
+
+    <section class="setting-block">
+      <h2>Testimonials</h2>
+      <p class="setting-hint">Shown on the home page and matched to a project via its ID.</p>
+      <div class="content-list" data-section="testimonials">
+        <%- listHTML(content.testimonials, function (t) {
+          return fld("Project ID", "projectId", t.projectId, { ph: "e.g. finloom" }) +
+            fld("Project name", "projectName", t.projectName) +
+            fld("Name", "name", t.name) +
+            fld("Role", "role", t.role) +
+            fld("Quote", "quote", t.quote, { type: "textarea", rows: 4, wide: true });
+        }) %>
+      </div>
+      <button type="button" class="btn btn-ghost" data-add="testimonials">+ Add testimonial</button>
+      <template id="tmpl-testimonials"><%- tmpl_testimonials %></template>
+    </section>
+
+    <section class="setting-block">
+      <h2>Tech stack</h2>
+      <p class="setting-hint">Shown on the home page and the about page.</p>
+      <div class="content-list" data-section="techStack">
+        <%- listHTML(content.techStack, function (t) {
+          return fld("Name", "name", t.name) + fld("Icon", "icon", t.icon, { ph: "optional" });
+        }) %>
+      </div>
+      <button type="button" class="btn btn-ghost" data-add="techStack">+ Add technology</button>
+      <template id="tmpl-techStack"><%- tmpl_techStack %></template>
+    </section>
+
+    <section class="setting-block">
+      <h2>Why us</h2>
+      <p class="setting-hint">Shown on the home page.</p>
+      <div class="content-list" data-section="whyUs">
+        <%- listHTML(content.whyUs, function (w) {
+          return fld("Icon", "icon", w.icon, { list: "icon-whyus", ph: "users / calendar / clock / heart" }) +
+            fld("Title", "title", w.title) +
+            fld("Description", "description", w.description, { wide: true });
+        }) %>
+      </div>
+      <datalist id="icon-whyus">
+        <option value="users"></option><option value="calendar"></option><option value="clock"></option><option value="heart"></option>
+      </datalist>
+      <button type="button" class="btn btn-ghost" data-add="whyUs">+ Add reason</button>
+      <template id="tmpl-whyUs"><%- tmpl_whyUs %></template>
+    </section>
+
+    <section class="setting-block">
+      <h2>Process steps</h2>
+      <p class="setting-hint">Shown on the home page and the about page.</p>
+      <div class="content-list" data-section="processSteps">
+        <%- listHTML(content.processSteps, function (s) {
+          return fld("Number", "number", s.number, { ph: "01" }) +
+            fld("Title", "title", s.title) +
+            fld("Description", "description", s.description, { wide: true });
+        }) %>
+      </div>
+      <button type="button" class="btn btn-ghost" data-add="processSteps">+ Add step</button>
+      <template id="tmpl-processSteps"><%- tmpl_processSteps %></template>
+    </section>
+
+    <section class="setting-block">
+      <h2>Manifesto</h2>
+      <p class="setting-hint">Shown on the home page.</p>
+      <div data-singular="manifesto">
+        <div class="setting-grid">
+          <%- fld("Body", "body", content.manifesto.body, { type: "textarea", rows: 4, wide: true }) %>
+          <%- arrf("Points", "points", content.manifesto.points) %>
+        </div>
+      </div>
+    </section>
+
+    <button type="submit" class="btn btn-primary">Save changes</button>
+  </form>
+</main>
+
+<%- include("partials/footer") %>
+
+<script>
+(function () {
+  var contentForm = document.getElementById("content-form");
+  var status = document.getElementById("content-status");
+
+  function updateTitles() {
+    document.querySelectorAll(".list-item").forEach(function (item) {
+      var titleEl = item.querySelector('[data-field="title"]');
+      var taglineEl = item.querySelector('[data-field="tagline"]');
+      var idEl = item.querySelector('[data-field="id"]');
+      var nameEl = item.querySelector('[data-field="name"]');
+      var label = item.querySelector(".item-title");
+      if (!label) return;
+      var val = (titleEl && titleEl.value) || (taglineEl && taglineEl.value) || (idEl && idEl.value) || (nameEl && nameEl.value) || "New item";
+      label.textContent = val;
+    });
+  }
+
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.getAttribute && (t.getAttribute("data-field") === "title" || t.getAttribute("data-field") === "name" || t.getAttribute("data-field") === "id" || t.getAttribute("data-field") === "tagline")) {
+      var item = t.closest(".list-item");
+      if (!item) return;
+      var titleEl = item.querySelector('[data-field="title"]');
+      var taglineEl = item.querySelector('[data-field="tagline"]');
+      var idEl = item.querySelector('[data-field="id"]');
+      var nameEl = item.querySelector('[data-field="name"]');
+      var label = item.querySelector(".item-title");
+      var val = (titleEl && titleEl.value) || (taglineEl && taglineEl.value) || (idEl && idEl.value) || (nameEl && nameEl.value) || "New item";
+      if (label) label.textContent = val;
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.classList.contains("item-remove")) {
+      var item = t.closest(".list-item");
+      if (item) item.parentNode.removeChild(item);
+    } else if (t.classList.contains("array-add")) {
+      var box = t.previousElementSibling;
+      if (box && box.classList.contains("array-box")) {
+        var row = document.createElement("div");
+        row.className = "array-row";
+        var input = document.createElement("input");
+        input.type = "text";
+        input.setAttribute("data-array-value", "");
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "array-remove";
+        rm.title = "Remove";
+        rm.innerHTML = "&times;";
+        row.appendChild(input);
+        row.appendChild(rm);
+        box.appendChild(row);
+        input.focus();
+      }
+    } else if (t.classList.contains("array-remove")) {
+      var row = t.closest(".array-row");
+      if (row) row.parentNode.removeChild(row);
+    }
+  });
+
+  document.querySelectorAll("[data-add]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-add");
+      var tmpl = document.getElementById("tmpl-" + key);
+      var list = document.querySelector('[data-section="' + key + '"]');
+      if (!tmpl || !list) return;
+      var clone = tmpl.content.firstElementChild.cloneNode(true);
+      list.appendChild(clone);
+      var label = clone.querySelector(".item-title");
+      if (label) label.textContent = "New " + key.replace(/([A-Z])/g, " $1").toLowerCase().slice(0, -1);
+      var firstInput = clone.querySelector("input, textarea");
+      if (firstInput) firstInput.focus();
+    });
+  });
+
+  function readItem(container) {
+    var o = {};
+    container.querySelectorAll("[data-field]").forEach(function (el) {
+      var k = el.getAttribute("data-field");
+      o[k] = el.value;
+    });
+    container.querySelectorAll("[data-array-field]").forEach(function (box) {
+      var k = box.getAttribute("data-array-field");
+      o[k] = [];
+      box.querySelectorAll(":scope > .array-row > [data-array-value]").forEach(function (inp) {
+        o[k].push(inp.value);
+      });
+    });
+    return o;
+  }
+
+  function collect() {
+    var out = {};
+    document.querySelectorAll("[data-section]").forEach(function (sec) {
+      var key = sec.getAttribute("data-section");
+      out[key] = [];
+      sec.querySelectorAll(":scope > .list-item").forEach(function (item) {
+        out[key].push(readItem(item));
+      });
+    });
+    var singular = document.querySelector("[data-singular]");
+    if (singular) out[singular.getAttribute("data-singular")] = readItem(singular);
+    return out;
+  }
+
+  contentForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.style.display = "none";
+    var btn = contentForm.querySelector("button[type=submit]");
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+
+    fetch("/admin/content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collect())
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j.ok) {
+          status.className = "admin-status admin-status-ok";
+          status.textContent = "Saved. Changes are live on the site.";
+        } else {
+          status.className = "admin-status admin-status-err";
+          status.textContent = (res.j && res.j.error) || "Could not save. Try again.";
+        }
+        status.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Save changes";
+      })
+      .catch(function () {
+        status.className = "admin-status admin-status-err";
+        status.textContent = "Could not save. Check that the server is running.";
+        status.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Save changes";
+      });
+  });
+
+  updateTitles();
+})();
+</script>

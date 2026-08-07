@@ -1,0 +1,16 @@
+<header class="admin-topbar">
+  <div class="container admin-topbar-inner">
+    <strong class="admin-topbar-brand"><%= settings.brand.first %><em><%= settings.brand.em %></em> · Admin</strong>
+    <nav class="admin-tabs">
+      <a href="/admin" class="admin-tab <%= activeTab === 'enquiries' ? 'active' : '' %>">Enquiries</a>
+      <a href="/admin/content" class="admin-tab <%= activeTab === 'content' ? 'active' : '' %>">Content</a>
+      <a href="/admin/settings" class="admin-tab <%= activeTab === 'settings' ? 'active' : '' %>">Settings</a>
+    </nav>
+    <div class="admin-topbar-actions">
+      <a href="/" class="btn btn-ghost btn-sm">View site</a>
+      <form method="POST" action="/admin/logout" class="inline-form">
+        <button type="submit" class="btn btn-sm">Logout</button>
+      </form>
+    </div>
+  </div>
+</header>

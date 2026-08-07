@@ -1,0 +1,97 @@
+<%- include('../partials/head', { pageTitle: project.title + ' — Live demo' }) %>
+<%- include('../partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <%- include('../partials/demo-notice') %>
+  <section class="section">
+    <div class="container">
+      <div class="dm dm-bl">
+        <header class="dm-bl-top">
+          <div class="dm-bl-logo">🎓 Bright<span>Learn</span></div>
+          <div class="dm-bl-search">🔍 <input type="text" placeholder="Search 120+ courses..." /></div>
+          <nav class="dm-bl-nav">
+            <a href="#" class="on">Courses</a>
+            <a href="#">My learning</a>
+            <a href="#">Certificates</a>
+          </nav>
+          <a href="#" class="dm-bl-btn">Start free</a>
+        </header>
+
+        <div class="dm-bl-hero">
+          <div class="dm-bl-hero-text">
+            <span class="dm-bl-tag">🎯 Learn by doing</span>
+            <h1>Learn anything.<br />Build everything.</h1>
+            <p>120+ hands-on courses with certificates you can share.</p>
+            <div class="dm-bl-hero-actions">
+              <a href="#" class="dm-bl-btn">Start learning free</a>
+              <a href="#" class="dm-bl-btn-outline">View catalog</a>
+            </div>
+            <div class="dm-bl-hero-meta">⭐⭐⭐⭐⭐ <strong>4.8</strong> · 8,000+ learners · 90% completion rate</div>
+          </div>
+          <div class="dm-bl-hero-vid">
+            <span class="dm-bl-play">▶</span>
+            <div class="dm-bl-vid-label">Lesson 4 · React Hooks in 20 minutes</div>
+            <div class="dm-bl-vid-bar"><i></i></div>
+          </div>
+        </div>
+
+        <div class="dm-bl-cats">
+          <span class="on">All</span><span>Development</span><span>Design</span><span>Business</span><span>AI</span>
+        </div>
+
+        <div class="dm-bl-grid">
+          <div class="dm-course" style="--c:#7c6cff">
+            <div class="dm-course-cover">⚛️</div>
+            <h4>React & Beyond</h4>
+            <p>42 lessons · Beginner</p>
+            <div class="dm-course-foot"><span>⭐⭐⭐⭐☆ 4.8</span><b>Free</b></div>
+          </div>
+          <div class="dm-course" style="--c:#22d3ee">
+            <div class="dm-course-cover">🐍</div>
+            <h4>Python for Everyone</h4>
+            <p>58 lessons · Beginner</p>
+            <div class="dm-course-foot"><span>⭐⭐⭐⭐⭐ 4.9</span><b>₹999</b></div>
+          </div>
+          <div class="dm-course" style="--c:#f59e0b">
+            <div class="dm-course-cover">🎨</div>
+            <h4>UI Design Masterclass</h4>
+            <p>36 lessons · Intermediate</p>
+            <div class="dm-course-foot"><span>⭐⭐⭐⭐☆ 4.7</span><b>₹1,499</b></div>
+          </div>
+          <div class="dm-course" style="--c:#10b981">
+            <div class="dm-course-cover">🤖</div>
+            <h4>AI & Chatbots 101</h4>
+            <p>28 lessons · Beginner</p>
+            <div class="dm-course-foot"><span>⭐⭐⭐⭐☆ 4.8</span><b>Free</b></div>
+          </div>
+          <div class="dm-course" style="--c:#ef4444">
+            <div class="dm-course-cover">📊</div>
+            <h4>Data Science Bootcamp</h4>
+            <p>64 lessons · Advanced</p>
+            <div class="dm-course-foot"><span>⭐⭐⭐⭐⭐ 4.9</span><b>₹2,499</b></div>
+          </div>
+          <div class="dm-course" style="--c:#8b5cf6">
+            <div class="dm-course-cover">🚀</div>
+            <h4>Startup Launchpad</h4>
+            <p>22 lessons · All levels</p>
+            <div class="dm-course-foot"><span>⭐⭐⭐⭐☆ 4.6</span><b>Free</b></div>
+          </div>
+        </div>
+
+        <div class="dm-bl-cert">
+          <div>
+            <h3>Get certified. Get hired.</h3>
+            <p>Finish any course and earn a shareable certificate.</p>
+          </div>
+          <div class="dm-bl-cert-badge">🏅 Certificate</div>
+        </div>
+
+        <div class="dm-bl-foot">
+          <p>© <%= project.title %>. Learn at your own pace, anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

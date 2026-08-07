@@ -1,0 +1,46 @@
+<%- include('partials/head', { pageTitle: 'Services' }) %>
+<%- include('partials/header', { currentPage: 'services' }) %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">What we do</span>
+      <h1 class="page-title">Our <span class="gradient-text">Services</span></h1>
+      <p class="page-sub">Full-stack software delivery. Pick a service or combine several — we handle everything end-to-end.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="services-list">
+        <% services.forEach(function (s) { %>
+          <article class="service-row card-hover" id="<%= s.id %>">
+            <div class="service-row-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <% if (s.icon === 'globe') { %><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/><% } %>
+                <% if (s.icon === 'smartphone') { %><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><% } %>
+                <% if (s.icon === 'pen') { %><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/><% } %>
+                <% if (s.icon === 'layers') { %><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/><% } %>
+                <% if (s.icon === 'cloud') { %><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97 7 7 0 0 0-13.6 1.6A4 4 0 0 0 6 19h11.5z"/><% } %>
+                <% if (s.icon === 'brain') { %><path d="M12 4.5a2.5 2.5 0 0 0-4.96.46 2.5 2.5 0 0 0-1.98 4.02 2.5 2.5 0 0 0 .86 4.5A2.5 2.5 0 0 0 12 18V4.5z"/><path d="M12 4.5a2.5 2.5 0 0 1 4.96.46 2.5 2.5 0 0 1 1.98 4.02 2.5 2.5 0 0 1-.86 4.5A2.5 2.5 0 0 1 12 18V4.5z"/><path d="M8 5h8"/><% } %>
+              </svg>
+            </div>
+            <div class="service-row-content">
+              <h2><%= s.title %></h2>
+              <p class="service-row-tagline"><%= s.tagline %></p>
+              <p><%= s.description %></p>
+              <ul class="feature-list">
+                <% s.features.forEach(function (f) { %>
+                  <li><%= f %></li>
+                <% }) %>
+              </ul>
+            </div>
+            <a href="/contact" class="btn btn-outline">Discuss this service</a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</main>

@@ -1,0 +1,73 @@
+<%- include("partials/head") %>
+
+<% if (!authed) { %>
+  <main class="container admin-wrap">
+    <div class="admin-card admin-login-card">
+      <div class="admin-card-head">
+        <span class="admin-eyebrow">Restricted</span>
+        <h1>Admin login</h1>
+        <p>Sign in to view enquiries</p>
+      </div>
+      <% if (error) { %><p class="admin-error"><%= error %></p><% } %>
+      <form method="POST" action="/admin/login" class="admin-form">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" name="password" placeholder="Enter admin password" required autofocus autocomplete="current-password" />
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+      <p class="admin-hint">Back to <a href="/">the site</a></p>
+    </div>
+  </main>
+<% } else { %>
+<%- include("partials/admin-topbar", { activeTab: "enquiries" }) %>
+
+  <main class="container admin-wrap">
+    <div class="admin-head">
+      <div>
+        <span class="admin-eyebrow">Dashboard</span>
+        <h1>Enquiries</h1>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <span class="admin-stat-num"><%= stats.total %></span>
+          <span class="admin-stat-label">Total</span>
+        </div>
+        <div class="admin-stat">
+          <span class="admin-stat-num"><%= stats.today %></span>
+          <span class="admin-stat-label">Today</span>
+        </div>
+      </div>
+    </div>
+
+    <% if (enquiries.length === 0) { %>
+      <div class="admin-empty">No enquiries yet. They will show up here as soon as someone uses the contact form.</div>
+    <% } %>
+
+    <% enquiries.forEach(function (e) { %>
+      <article class="admin-card admin-enquiry">
+        <div class="admin-enquiry-head">
+          <div>
+            <h2><%= e.name %></h2>
+            <p class="admin-enquiry-meta">
+              <%= e.email %>
+              <% if (e.phone) { %> · <%= e.phone %><% } %>
+               · <%= e.service %> · <%= e.budget %>
+            </p>
+          </div>
+          <div class="admin-enquiry-side">
+            <time class="admin-enquiry-date"><%= new Date(e.createdAt).toLocaleString() %></time>
+            <form method="POST" action="/admin/delete/<%= e.id %>" class="inline-form">
+              <button type="submit" class="btn btn-sm admin-delete">Delete</button>
+            </form>
+          </div>
+        </div>
+        <blockquote class="admin-enquiry-msg"><%= e.message %></blockquote>
+        <details class="admin-autobot">
+          <summary>Autobot reply</summary>
+          <pre><%= e.autobotReply || "No autobot reply was generated for this enquiry." %></pre>
+        </details>
+      </article>
+    <% }) %>
+  </main>
+<% } %>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,69 @@
+{
+  "logo": "/img/brand-logo.png",
+  "logoVersion": 1786038980776,
+  "showWordmark": true,
+  "brand": {
+    "first": "zen",
+    "em": "softo"
+  },
+  "tagline": "Software Development Agency",
+  "hero": {
+    "badge": "Software Development Agency",
+    "titlePre": "We build software that",
+    "titleHighlight": "moves your business",
+    "titlePost": "forward",
+    "sub": "Zensofto designs and engineers web apps, mobile products, SaaS platforms and AI-powered solutions for startups and enterprises — delivered on time, done right."
+  },
+  "about": {
+    "eyebrow": "About us",
+    "titlePre": "We're",
+    "titleHighlight": "Zensofto",
+    "titlePost": "",
+    "sub": "A software development agency that helps businesses turn ideas into reliable, scalable products."
+  },
+  "contact": {
+    "email": "zensoftotheni@gmail.com",
+    "phone": "+91 82201 51045",
+    "phoneRaw": "+918220151045",
+    "address": "Theni, Tamilnadu — working worldwide"
+  },
+  "stats": [
+    {
+      "value": 50,
+      "suffix": "+",
+      "label": "Projects delivered"
+    },
+    {
+      "value": 3,
+      "suffix": "+",
+      "label": "Years of experience"
+    },
+    {
+      "value": 50,
+      "suffix": "+",
+      "label": "Happy clients"
+    },
+    {
+      "value": 100,
+      "suffix": "%",
+      "label": "Client satisfaction"
+    }
+  ],
+  "marqueeStrip1": [
+    "Ship Faster",
+    "Design First",
+    "Code Clean",
+    "Scale Simply",
+    "Automate Everything",
+    "Launch On Time"
+  ],
+  "marqueeStrip2": [
+    "Web Apps",
+    "Mobile",
+    "AI & ML",
+    "SaaS",
+    "Cloud & DevOps",
+    "UI/UX"
+  ],
+  "logoUrl": "/img/brand-logo.png?v=1786038980776"
+}

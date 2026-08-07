@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' | ' + siteName : siteName + ' — ' + siteTagline %></title>
+  <meta name="description" content="Zensofto is a software development agency building fast, scalable web & mobile products, SaaS platforms and AI-powered solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Michroma&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=22" />
+</head>
+<body>
+  <% if (typeof showLoader !== 'undefined' && showLoader) { %>
+  <div class="zs-loader" id="zs-loader" role="status" aria-label="Loading">
+    <div class="zs-loader-stage">
+      <div class="zs-orb">
+        <img class="zs-mark zs-mark-dim" src="<%= settings.logoUrl %>" alt="" aria-hidden="true" />
+        <span class="zs-raise" id="zs-raise">
+          <img class="zs-mark" src="<%= settings.logoUrl %>" alt="Zensofto" />
+        </span>
+        <span class="zs-ring" aria-hidden="true"></span>
+      </div>
+      <div class="zs-name" id="zs-name"><%= settings.brand.first %><em><%= settings.brand.em %></em></div>
+      <div class="zs-tagline" id="zs-tagline">endless for innovation</div>
+      <div class="zs-meta">
+        <span class="zs-line"><i id="zs-line-fill"></i></span>
+        <span class="zs-pct" id="zs-pct">0%</span>
+      </div>
+    </div>
+  </div>
+  <% } %>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+

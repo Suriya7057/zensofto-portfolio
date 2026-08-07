@@ -1,0 +1,96 @@
+<%- include('../partials/head', { pageTitle: project.title + ' — Live demo' }) %>
+<%- include('../partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <%- include('../partials/demo-notice') %>
+  <section class="section">
+    <div class="container">
+      <div class="dm dm-ev">
+        <header class="dm-ev-top">
+          <div class="dm-ev-logo">🎟️ <span>Evently</span></div>
+          <div class="dm-ev-search">🔍 <input type="text" placeholder="Search concerts, tech talks, workshops..." /></div>
+          <a href="#" class="dm-ev-btn">+ Create event</a>
+        </header>
+
+        <div class="dm-ev-spot">
+          <div class="dm-ev-spot-glow"></div>
+          <span class="dm-ev-spot-tag">★ Featured event</span>
+          <h1>Neon Nights — Live Concert</h1>
+          <p>Sat, 12 Oct · Bengaluru Arena · Doors at 6 PM</p>
+          <div class="dm-ev-spot-meta">
+            <span>🎤 Pop & EDM</span>
+            <span>👥 4.2k going</span>
+            <span>🎫 from ₹499</span>
+          </div>
+          <a href="#" class="dm-ev-btn">Get tickets</a>
+        </div>
+
+        <div class="dm-ev-filters">
+          <span class="on">All</span><span>Music</span><span>Tech</span><span>Workshops</span><span>Sports</span>
+        </div>
+
+        <div class="dm-ev-grid">
+          <div class="dm-ev-card">
+            <div class="dm-ev-date"><b>12</b><span>OCT</span></div>
+            <h4>Neon Nights Concert</h4>
+            <p>Bengaluru Arena</p>
+            <div class="dm-ev-card-foot"><span>₹499</span><b>4.2k going</b></div>
+          </div>
+          <div class="dm-ev-card">
+            <div class="dm-ev-date"><b>18</b><span>OCT</span></div>
+            <h4>AI Builders Summit</h4>
+            <p>Tech Park, Indiranagar</p>
+            <div class="dm-ev-card-foot"><span>Free</span><b>1.1k going</b></div>
+          </div>
+          <div class="dm-ev-card">
+            <div class="dm-ev-date"><b>25</b><span>OCT</span></div>
+            <h4>Sunset Yoga Retreat</h4>
+            <p>Lakeside, Whitefield</p>
+            <div class="dm-ev-card-foot"><span>₹799</span><b>640 going</b></div>
+          </div>
+          <div class="dm-ev-card">
+            <div class="dm-ev-date"><b>02</b><span>NOV</span></div>
+            <h4>Startup Pitch Night</h4>
+            <p>CoWork Hub, Koramangala</p>
+            <div class="dm-ev-card-foot"><span>₹299</span><b>890 going</b></div>
+          </div>
+          <div class="dm-ev-card">
+            <div class="dm-ev-date"><b>09</b><span>NOV</span></div>
+            <h4>Street Food Carnival</h4>
+            <p>City Park Grounds</p>
+            <div class="dm-ev-card-foot"><span>₹199</span><b>3.5k going</b></div>
+          </div>
+          <div class="dm-ev-card">
+            <div class="dm-ev-date"><b>16</b><span>NOV</span></div>
+            <h4>Design & Code Day</h4>
+            <p>Innovation Center, HSR</p>
+            <div class="dm-ev-card-foot"><span>₹499</span><b>720 going</b></div>
+          </div>
+        </div>
+
+        <div class="dm-ev-tiers">
+          <h3>Neon Nights tickets</h3>
+          <div class="dm-ev-tier">
+            <div><strong>General</strong><p>Standing entry, 1 drink</p></div>
+            <b>₹499</b>
+          </div>
+          <div class="dm-ev-tier popular">
+            <span class="dm-ev-tier-badge">Most popular</span>
+            <div><strong>VIP</strong><p>Reserved seating + merch</p></div>
+            <b>₹1,499</b>
+          </div>
+          <div class="dm-ev-tier">
+            <div><strong>Premium</strong><p>Front rows + backstage pass</p></div>
+            <b>₹2,999</b>
+          </div>
+        </div>
+
+        <div class="dm-ev-foot">
+          <p>© <%= project.title %>. Organize, discover and attend — all in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

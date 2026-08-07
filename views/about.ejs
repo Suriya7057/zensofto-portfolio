@@ -1,0 +1,91 @@
+<%- include('partials/head', { pageTitle: 'About' }) %>
+<%- include('partials/header', { currentPage: 'about' }) %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><%= settings.about.eyebrow %></span>
+      <h1 class="page-title"><%= settings.about.titlePre %><span class="gradient-text"><%= settings.about.titleHighlight %></span><%= settings.about.titlePost %></h1>
+      <p class="page-sub"><%= settings.about.sub %></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Building digital products since 2019</h2>
+          <p>
+            Zensofto started with a simple belief: great software shouldn't be a mystery.
+            It should be transparent, well-engineered and built around the people who use it.
+          </p>
+          <p>
+            Today we're a lean team of engineers, designers and product thinkers.
+            We partner with startups and established businesses to design, build and ship
+            web and mobile products — from the first wireframe to production and beyond.
+          </p>
+          <ul class="feature-list">
+            <li>Transparent, honest communication</li>
+            <li>Weekly demos — you always see progress</li>
+            <li>Clean, maintainable code</li>
+            <li>Support long after launch</li>
+          </ul>
+        </div>
+        <div class="about-stats">
+          <% stats.forEach(function (s) { %>
+            <div class="stat-card">
+              <strong class="stat-value"><span class="counter" data-target="<%= s.value %>">0</span><%= s.suffix %></strong>
+              <span><%= s.label %></span>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we work</span>
+        <h2 class="section-title">Our <span class="gradient-text">process</span></h2>
+      </div>
+      <div class="process-grid">
+        <% processSteps.forEach(function (step) { %>
+          <div class="process-card">
+            <span class="process-number"><%= step.number %></span>
+            <h3><%= step.title %></h3>
+            <p><%= step.description %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our stack</span>
+        <h2 class="section-title">Tools of the <span class="gradient-text">trade</span></h2>
+      </div>
+      <div class="tech-cloud">
+        <% techStack.forEach(function (t) { %>
+          <span class="tech-chip"><%= t.name %></span>
+        <% }) %>
+        <span class="tech-chip tech-chip-more">and more...</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-glow"></div>
+        <h2>Ready to work with us?</h2>
+        <p>Let's build something your customers will love.</p>
+        <a href="/contact" class="btn btn-primary btn-lg">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</main>

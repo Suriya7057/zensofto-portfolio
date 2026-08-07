@@ -1,0 +1,264 @@
+<%- include("partials/head") %>
+<%- include("partials/admin-topbar", { activeTab: "settings" }) %>
+
+<main class="container admin-wrap admin-settings">
+  <div class="admin-head">
+    <div>
+      <span class="admin-eyebrow">Settings</span>
+      <h1>Site settings</h1>
+    </div>
+  </div>
+
+  <div id="settings-status" class="admin-status" style="display:none"></div>
+
+  <form id="settings-form" class="admin-card" novalidate>
+    <section class="setting-block">
+      <h2>Brand &amp; logo</h2>
+      <div class="setting-grid">
+        <div class="setting-field">
+          <label for="logo-file">Logo image</label>
+          <div class="logo-upload">
+            <img id="logo-preview" src="<%= settings.logoUrl %>" alt="Logo preview" />
+            <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" />
+          </div>
+        </div>
+        <div class="setting-field">
+          <label for="brand-first">Wordmark — first part</label>
+          <input type="text" id="brand-first" value="<%= settings.brand.first %>" />
+        </div>
+        <div class="setting-field">
+          <label for="brand-em">Wordmark — accent part</label>
+          <input type="text" id="brand-em" value="<%= settings.brand.em %>" />
+        </div>
+        <div class="setting-field">
+          <label for="tagline">Site tagline</label>
+          <input type="text" id="tagline" value="<%= settings.tagline %>" />
+        </div>
+        <div class="setting-field">
+          <label>Wordmark text</label>
+          <label class="admin-check">
+            <input type="checkbox" id="show-wordmark" <%= settings.showWordmark ? 'checked' : '' %> />
+            <span>Show the brand name next to the logo</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-block">
+      <h2>Homepage hero</h2>
+      <div class="setting-grid">
+        <div class="setting-field">
+          <label for="hero-badge">Badge text</label>
+          <input type="text" id="hero-badge" value="<%= settings.hero.badge %>" />
+        </div>
+        <div class="setting-field">
+          <label for="hero-title-pre">Title — before highlight</label>
+          <input type="text" id="hero-title-pre" value="<%= settings.hero.titlePre %>" />
+        </div>
+        <div class="setting-field">
+          <label for="hero-title-highlight">Title — highlighted part</label>
+          <input type="text" id="hero-title-highlight" value="<%= settings.hero.titleHighlight %>" />
+        </div>
+        <div class="setting-field">
+          <label for="hero-title-post">Title — after highlight</label>
+          <input type="text" id="hero-title-post" value="<%= settings.hero.titlePost %>" />
+        </div>
+        <div class="setting-field setting-field-wide">
+          <label for="hero-sub">Subtitle</label>
+          <textarea id="hero-sub" rows="3"><%= settings.hero.sub %></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-block">
+      <h2>About page intro</h2>
+      <div class="setting-grid">
+        <div class="setting-field">
+          <label for="about-eyebrow">Eyebrow</label>
+          <input type="text" id="about-eyebrow" value="<%= settings.about.eyebrow %>" />
+        </div>
+        <div class="setting-field">
+          <label for="about-title-pre">Title — before highlight</label>
+          <input type="text" id="about-title-pre" value="<%= settings.about.titlePre %>" />
+        </div>
+        <div class="setting-field">
+          <label for="about-title-highlight">Title — highlighted part</label>
+          <input type="text" id="about-title-highlight" value="<%= settings.about.titleHighlight %>" />
+        </div>
+        <div class="setting-field">
+          <label for="about-title-post">Title — after highlight</label>
+          <input type="text" id="about-title-post" value="<%= settings.about.titlePost %>" />
+        </div>
+        <div class="setting-field setting-field-wide">
+          <label for="about-sub">Subtitle</label>
+          <textarea id="about-sub" rows="3"><%= settings.about.sub %></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-block">
+      <h2>Contact details</h2>
+      <div class="setting-grid">
+        <div class="setting-field">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" value="<%= settings.contact.email %>" />
+        </div>
+        <div class="setting-field">
+          <label for="contact-phone">Phone (display)</label>
+          <input type="text" id="contact-phone" value="<%= settings.contact.phone %>" />
+        </div>
+        <div class="setting-field">
+          <label for="contact-phone-raw">Phone (link, digits only)</label>
+          <input type="tel" id="contact-phone-raw" value="<%= settings.contact.phoneRaw %>" />
+        </div>
+        <div class="setting-field setting-field-wide">
+          <label for="contact-address">Address / location</label>
+          <input type="text" id="contact-address" value="<%= settings.contact.address %>" />
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-block">
+      <h2>Stats</h2>
+      <div class="setting-grid setting-grid-stats">
+        <% settings.stats.forEach(function (s, i) { %>
+          <div class="setting-field">
+            <label>Stat <%= i + 1 %> — number</label>
+            <input type="number" id="stat-<%= i %>-value" value="<%= s.value %>" min="0" />
+          </div>
+          <div class="setting-field">
+            <label>Stat <%= i + 1 %> — suffix</label>
+            <input type="text" id="stat-<%= i %>-suffix" value="<%= s.suffix %>" />
+          </div>
+          <div class="setting-field">
+            <label>Stat <%= i + 1 %> — label</label>
+            <input type="text" id="stat-<%= i %>-label" value="<%= s.label %>" />
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="setting-block">
+      <h2>Marquee strip 1</h2>
+      <div class="setting-grid setting-grid-marquee">
+        <% settings.marqueeStrip1.forEach(function (w, i) { %>
+          <div class="setting-field">
+            <label>Word <%= i + 1 %></label>
+            <input type="text" id="marquee1-<%= i %>" value="<%= w %>" />
+          </div>
+        <% }) %>
+      </div>
+      <h2>Marquee strip 2</h2>
+      <div class="setting-grid setting-grid-marquee">
+        <% settings.marqueeStrip2.forEach(function (w, i) { %>
+          <div class="setting-field">
+            <label>Word <%= i + 1 %></label>
+            <input type="text" id="marquee2-<%= i %>" value="<%= w %>" />
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <button type="submit" class="btn btn-primary">Save changes</button>
+  </form>
+</main>
+
+<%- include("partials/footer") %>
+
+<script>
+(function () {
+  var logoBase64 = null, logoType = null, logoName = null;
+  var fileInput = document.getElementById("logo-file");
+  var preview = document.getElementById("logo-preview");
+
+  fileInput.addEventListener("change", function () {
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var idx = reader.result.indexOf(",");
+      logoBase64 = reader.result.slice(idx + 1);
+      logoType = f.type;
+      logoName = f.name;
+      preview.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  function v(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+
+  var status = document.getElementById("settings-status");
+  var form = document.getElementById("settings-form");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    status.style.display = "none";
+
+    var payload = {
+      brand: { first: v("brand-first"), em: v("brand-em") },
+      showWordmark: document.getElementById("show-wordmark").checked,
+      tagline: v("tagline"),
+      hero: {
+        badge: v("hero-badge"),
+        titlePre: v("hero-title-pre"),
+        titleHighlight: v("hero-title-highlight"),
+        titlePost: v("hero-title-post"),
+        sub: v("hero-sub")
+      },
+      about: {
+        eyebrow: v("about-eyebrow"),
+        titlePre: v("about-title-pre"),
+        titleHighlight: v("about-title-highlight"),
+        titlePost: v("about-title-post"),
+        sub: v("about-sub")
+      },
+      contact: {
+        email: v("contact-email"),
+        phone: v("contact-phone"),
+        phoneRaw: v("contact-phone-raw"),
+        address: v("contact-address")
+      },
+      stats: [0, 1, 2, 3].map(function (i) {
+        return { value: v("stat-" + i + "-value"), suffix: v("stat-" + i + "-suffix"), label: v("stat-" + i + "-label") };
+      }),
+      marquee1: [0, 1, 2, 3, 4, 5].map(function (i) { return v("marquee1-" + i); }),
+      marquee2: [0, 1, 2, 3, 4, 5].map(function (i) { return v("marquee2-" + i); })
+    };
+    if (logoBase64) payload.logo = { name: logoName, type: logoType, data: logoBase64 };
+
+    var btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+
+    fetch("/admin/settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      })
+      .then(function (res) {
+        if (res.ok && res.j.ok) {
+          status.className = "admin-status admin-status-ok";
+          status.textContent = "Saved. Changes are live.";
+          if (res.j.logoUrl) preview.src = res.j.logoUrl;
+          logoBase64 = null;
+        } else {
+          status.className = "admin-status admin-status-err";
+          status.textContent = (res.j && res.j.error) || "Could not save. Try again.";
+        }
+        status.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Save changes";
+      })
+      .catch(function () {
+        status.className = "admin-status admin-status-err";
+        status.textContent = "Could not save. Check that the server is running.";
+        status.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Save changes";
+      });
+  });
+})();
+</script>

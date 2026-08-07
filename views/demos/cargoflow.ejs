@@ -1,0 +1,116 @@
+<%- include('../partials/head', { pageTitle: project.title + ' — Live demo' }) %>
+<%- include('../partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <%- include('../partials/demo-notice') %>
+  <section class="section">
+    <div class="container">
+      <div class="dm dm-cf">
+        <header class="dm-cf-top">
+          <div class="dm-cf-logo">🚚 Cargo<span>Flow</span></div>
+          <span class="dm-cf-live"><i></i> LIVE tracking · 200+ vehicles online</span>
+          <div class="dm-cf-top-actions">
+            <a href="#" class="dm-cf-btn-ghost">Dispatch board</a>
+            <a href="#" class="dm-cf-btn">+ New shipment</a>
+          </div>
+        </header>
+
+        <div class="dm-cf-body">
+          <div class="dm-cf-map">
+            <svg viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
+              <path class="dm-cf-road" d="M30 260 L140 220 L210 245 L300 150 L360 170 L470 80" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="dm-cf-city" cx="30" cy="260" r="6"/>
+              <circle class="dm-cf-city" cx="140" cy="220" r="5"/>
+              <circle class="dm-cf-city" cx="210" cy="245" r="5"/>
+              <circle class="dm-cf-city" cx="300" cy="150" r="5"/>
+              <circle class="dm-cf-city" cx="360" cy="170" r="5"/>
+              <circle class="dm-cf-city" cx="470" cy="80" r="7"/>
+            </svg>
+            <div class="dm-cf-marker" style="top: 44%; left: 46%;">🚚</div>
+            <div class="dm-cf-marker" style="top: 62%; left: 66%;">🚛</div>
+            <div class="dm-cf-city-label" style="top: 84%; left: 3%;">Hubli</div>
+            <div class="dm-cf-city-label" style="top: 28%; left: 88%;">Bengaluru</div>
+            <div class="dm-cf-map-legend">
+              <span><i class="done"></i> Delivered</span>
+              <span><i class="onway"></i> In transit</span>
+              <span><i class="pickup"></i> Picked up</span>
+            </div>
+          </div>
+
+          <aside class="dm-cf-side">
+            <div class="dm-cf-stat">
+              <span>Active vehicles</span>
+              <strong>214</strong>
+            </div>
+            <div class="dm-cf-stat">
+              <span>Deliveries today</span>
+              <strong>1,328</strong>
+            </div>
+            <div class="dm-cf-stat">
+              <span>Avg. delivery time</span>
+              <strong>6h 20m</strong>
+            </div>
+            <div class="dm-cf-alert">
+              <span>⚠️</span>
+              <p>2 shipments delayed due to rain near Hubli.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="dm-cf-ship">
+          <h3>Active shipments</h3>
+          <div class="dm-cf-ship-row">
+            <div class="dm-cf-ship-id">#CF-4921</div>
+            <div class="dm-cf-ship-route">Bengaluru → Chennai</div>
+            <div class="dm-cf-progress">
+              <span class="done">Picked up</span>
+              <span class="onway">In transit</span>
+              <span>Out for delivery</span>
+              <span>Delivered</span>
+            </div>
+            <b class="dm-cf-ship-status onway">In transit</b>
+          </div>
+          <div class="dm-cf-ship-row">
+            <div class="dm-cf-ship-id">#CF-4915</div>
+            <div class="dm-cf-ship-route">Hubli → Bengaluru</div>
+            <div class="dm-cf-progress">
+              <span class="done">Picked up</span>
+              <span class="onway">In transit</span>
+              <span>Out for delivery</span>
+              <span>Delivered</span>
+            </div>
+            <b class="dm-cf-ship-status onway">In transit</b>
+          </div>
+          <div class="dm-cf-ship-row">
+            <div class="dm-cf-ship-id">#CF-4908</div>
+            <div class="dm-cf-ship-route">Mysuru → Bengaluru</div>
+            <div class="dm-cf-progress">
+              <span class="done">Picked up</span>
+              <span class="done">In transit</span>
+              <span class="onway">Out for delivery</span>
+              <span>Delivered</span>
+            </div>
+            <b class="dm-cf-ship-status onway">Out for delivery</b>
+          </div>
+          <div class="dm-cf-ship-row">
+            <div class="dm-cf-ship-id">#CF-4899</div>
+            <div class="dm-cf-ship-route">Bengaluru → Mangaluru</div>
+            <div class="dm-cf-progress">
+              <span class="done">Picked up</span>
+              <span class="done">In transit</span>
+              <span class="done">Out for delivery</span>
+              <span class="done">Delivered</span>
+            </div>
+            <b class="dm-cf-ship-status done">Delivered</b>
+          </div>
+        </div>
+
+        <div class="dm-cf-foot">
+          <p>© <%= project.title %>. Real-time fleet & shipment tracking.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

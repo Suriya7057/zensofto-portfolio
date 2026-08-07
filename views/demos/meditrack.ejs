@@ -1,0 +1,89 @@
+<%- include('../partials/head', { pageTitle: project.title + ' — Live demo' }) %>
+<%- include('../partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <%- include('../partials/demo-notice') %>
+  <section class="section">
+    <div class="container">
+      <div class="dm dm-med">
+        <header class="dm-med-top">
+          <div class="dm-med-logo">🏥 Medi<span>Track</span></div>
+          <nav class="dm-med-nav">
+            <a href="#" class="on">Doctors</a>
+            <a href="#">Services</a>
+            <a href="#">Health blog</a>
+            <a href="#">About</a>
+          </nav>
+          <a href="#" class="dm-med-btn">Book appointment</a>
+        </header>
+
+        <div class="dm-med-hero">
+          <div class="dm-med-hero-text">
+            <span class="dm-med-tag">Trusted by 15,000+ patients</span>
+            <h1>Your health,<br />our priority.</h1>
+            <p>Meet expert doctors across 20+ specialities and book appointments in under a minute.</p>
+            <div class="dm-med-hero-actions">
+              <a href="#" class="dm-med-btn">Book an appointment</a>
+              <a href="#" class="dm-med-btn-outline">Explore services</a>
+            </div>
+            <div class="dm-med-rating">⭐⭐⭐⭐⭐ <strong>4.8</strong> · 12,400+ reviews</div>
+          </div>
+          <div class="dm-med-hero-art">🩺</div>
+        </div>
+
+        <div class="dm-med-book">
+          <h3>Book an appointment</h3>
+          <div class="dm-med-form">
+            <label>Department
+              <select><option>Cardiology</option><option>Dermatology</option><option>Orthopedics</option><option>General Medicine</option></select>
+            </label>
+            <label>Doctor
+              <select><option>Dr. Anil Kumar</option><option>Dr. Meera Nair</option><option>Dr. Suresh Rao</option></select>
+            </label>
+            <label>Date
+              <input type="date" value="2026-08-05" />
+            </label>
+            <label>Time
+              <select><option>09:30 AM</option><option>11:00 AM</option><option>04:00 PM</option></select>
+            </label>
+            <a href="#" class="dm-med-btn dm-med-btn-block">Confirm booking</a>
+          </div>
+          <p class="dm-med-form-note">Demo form — no real booking is created.</p>
+        </div>
+
+        <div class="dm-med-doctors">
+          <h3>Meet our top doctors</h3>
+          <div class="dm-med-doc-grid">
+            <div class="dm-doc">
+              <div class="dm-doc-avatar">AK</div>
+              <h4>Dr. Anil Kumar</h4>
+              <p>Cardiologist · 15 yrs</p>
+              <span>★★★★★ 4.9</span>
+              <a href="#" class="dm-med-btn-outline">Book slot</a>
+            </div>
+            <div class="dm-doc">
+              <div class="dm-doc-avatar">MN</div>
+              <h4>Dr. Meera Nair</h4>
+              <p>Dermatologist · 11 yrs</p>
+              <span>★★★★☆ 4.8</span>
+              <a href="#" class="dm-med-btn-outline">Book slot</a>
+            </div>
+            <div class="dm-doc">
+              <div class="dm-doc-avatar">SR</div>
+              <h4>Dr. Suresh Rao</h4>
+              <p>Orthopedics · 9 yrs</p>
+              <span>★★★★★ 4.9</span>
+              <a href="#" class="dm-med-btn-outline">Book slot</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dm-med-foot">
+          <p>© <%= project.title %>. Emergency? Call <strong>+91 00000 00000</strong> 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

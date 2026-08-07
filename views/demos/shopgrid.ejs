@@ -1,0 +1,92 @@
+<%- include('../partials/head', { pageTitle: project.title + ' — Live demo' }) %>
+<%- include('../partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <%- include('../partials/demo-notice') %>
+  <section class="section">
+    <div class="container">
+      <div class="dm dm-shop">
+        <header class="dm-shop-top">
+          <div class="dm-shop-logo">🛍️ Shop<span>Grid</span></div>
+          <div class="dm-shop-search">
+            <span>🔍</span>
+            <input type="text" placeholder="Search sneakers, watches, jackets..." />
+          </div>
+          <div class="dm-shop-icons">
+            <span title="Account">👤</span>
+            <span title="Cart">🛒 <b>3</b></span>
+          </div>
+        </header>
+
+        <div class="dm-shop-hero">
+          <div class="dm-shop-hero-text">
+            <span class="dm-shop-tag">🔥 MEGA SALE</span>
+            <h1>Up to 50% off<br />this weekend only</h1>
+            <p>Free shipping on orders over ₹999 · Easy 7-day returns</p>
+            <a href="#" class="dm-shop-btn">Shop the sale</a>
+          </div>
+          <div class="dm-shop-hero-art">🛍️</div>
+        </div>
+
+        <div class="dm-shop-cats">
+          <span class="on">All</span><span>Men</span><span>Women</span><span>Electronics</span><span>Home</span><span>Beauty</span>
+        </div>
+
+        <div class="dm-shop-grid">
+          <div class="dm-prod">
+            <span class="dm-prod-badge hot">Sale</span>
+            <div class="dm-prod-art">👟</div>
+            <h4>CloudRunner Sneakers</h4>
+            <p>Men · Running</p>
+            <div class="dm-prod-price">₹2,499 <s>₹4,999</s></div>
+            <a href="#" class="dm-shop-add">Add to cart</a>
+          </div>
+          <div class="dm-prod">
+            <div class="dm-prod-art">⌚</div>
+            <h4>Pulse Smart Watch</h4>
+            <p>Electronics · Wearables</p>
+            <div class="dm-prod-price">₹3,999</div>
+            <a href="#" class="dm-shop-add">Add to cart</a>
+          </div>
+          <div class="dm-prod">
+            <span class="dm-prod-badge new">New</span>
+            <div class="dm-prod-art">🎧</div>
+            <h4>Echo Wireless Buds</h4>
+            <p>Audio · Noise cancelling</p>
+            <div class="dm-prod-price">₹1,799 <s>₹2,999</s></div>
+            <a href="#" class="dm-shop-add">Add to cart</a>
+          </div>
+          <div class="dm-prod">
+            <div class="dm-prod-art">🧥</div>
+            <h4>Urban Bomber Jacket</h4>
+            <p>Men · Winter wear</p>
+            <div class="dm-prod-price">₹1,999</div>
+            <a href="#" class="dm-shop-add">Add to cart</a>
+          </div>
+          <div class="dm-prod">
+            <div class="dm-prod-art">💻</div>
+            <h4>SlimBook Pro 14"</h4>
+            <p>Electronics · Laptops</p>
+            <div class="dm-prod-price">₹54,999 <s>₹64,999</s></div>
+            <a href="#" class="dm-shop-add">Add to cart</a>
+          </div>
+          <div class="dm-prod">
+            <span class="dm-prod-badge hot">Sale</span>
+            <div class="dm-prod-art">🧴</div>
+            <h4>GlowCare Skincare Set</h4>
+            <p>Beauty · 5-piece kit</p>
+            <div class="dm-prod-price">₹849 <s>₹1,699</s></div>
+            <a href="#" class="dm-shop-add">Add to cart</a>
+          </div>
+        </div>
+
+        <div class="dm-shop-foot">
+          <p>© <%= project.title %>. All rights reserved.</p>
+          <p>🔒 Secure checkout · 🚚 Fast delivery · ↩️ Easy returns</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

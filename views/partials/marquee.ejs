@@ -1,0 +1,10 @@
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track<%= reverse ? ' reverse' : '' %>">
+    <div class="marquee-group">
+      <% marqueeWords.forEach(function (w) { %><span><%= w %></span><% }) %>
+    </div>
+    <div class="marquee-group">
+      <% marqueeWords.forEach(function (w) { %><span><%= w %></span><% }) %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+{
+  "name": "zensofto-portfolio",
+  "version": "1.0.0",
+  "description": "Zensofto - Software development agency portfolio website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "zensofto",
+    "portfolio",
+    "software",
+    "agency",
+    "web-development"
+  ],
+  "author": "Zensofto",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "nodemailer": "^9.0.5",
+    "pg": "^8.22.0"
+  }
+}

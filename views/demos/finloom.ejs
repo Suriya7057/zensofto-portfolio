@@ -1,0 +1,93 @@
+<%- include('../partials/head', { pageTitle: project.title + ' — Live demo' }) %>
+<%- include('../partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <%- include('../partials/demo-notice') %>
+  <section class="section">
+    <div class="container">
+      <div class="dm dm-finc">
+        <aside class="dm-finc-side">
+          <div class="dm-finc-logo">Fin<span>Loom</span></div>
+          <nav class="dm-finc-nav">
+            <a href="#" class="on">Dashboard</a>
+            <a href="#">Transactions</a>
+            <a href="#">Budgets</a>
+            <a href="#">Insights</a>
+            <a href="#">Cards</a>
+            <a href="#">Settings</a>
+          </nav>
+          <div class="dm-finc-side-card">
+            <strong>Need a hand?</strong>
+            <p>Our finance helpers are online 24/7.</p>
+            <a href="#">Talk to us →</a>
+          </div>
+        </aside>
+
+        <div class="dm-finc-main">
+          <header class="dm-finc-top">
+            <div>
+              <h2>Dashboard</h2>
+              <p>Welcome back, Rahul 👋 Here's your money today.</p>
+            </div>
+            <div class="dm-finc-top-actions">
+              <a href="#" class="dm-finc-btn-ghost">Transfer</a>
+              <a href="#" class="dm-finc-btn">+ Add money</a>
+            </div>
+          </header>
+
+          <div class="dm-finc-cards">
+            <div class="dm-finc-balance">
+              <span>Total balance</span>
+              <strong>₹86,420.50</strong>
+              <div class="dm-finc-balance-meta">▲ 12.4% vs last month</div>
+              <div class="dm-finc-balance-cta"><a href="#">View statement</a></div>
+            </div>
+            <div class="dm-finc-mini">
+              <span>Spent this month</span>
+              <strong>₹32,180</strong>
+              <small>▲ 4% from budget</small>
+            </div>
+            <div class="dm-finc-mini">
+              <span>Saved this month</span>
+              <strong>₹18,240</strong>
+              <small>Goal: ₹20,000</small>
+            </div>
+          </div>
+
+          <div class="dm-finc-row">
+            <div class="dm-finc-chart">
+              <div class="dm-finc-chart-head">
+                <h3>Spending overview</h3>
+                <a href="#">Last 12 months</a>
+              </div>
+              <div class="dm-bars">
+                <% [40, 62, 35, 80, 55, 70, 45, 90, 60, 75, 50, 85].forEach(function (h) { %>
+                  <div class="dm-bar" style="--h:<%= h %>%"></div>
+                <% }) %>
+              </div>
+              <div class="dm-bars-labels">
+                <span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+              </div>
+            </div>
+            <div class="dm-finc-tx">
+              <div class="dm-finc-chart-head">
+                <h3>Recent transactions</h3>
+                <a href="#">View all</a>
+              </div>
+              <ul class="dm-tx">
+                <li><span class="dm-tx-ico">🍜</span><div><strong>Zomato</strong><small>Food & dining</small></div><em>-₹420</em></li>
+                <li><span class="dm-tx-ico">💼</span><div><strong>Salary credit</strong><small>Income</small></div><em class="up">+₹62,000</em></li>
+                <li><span class="dm-tx-ico">🛒</span><div><strong>Flipkart</strong><small>Shopping</small></div><em>-₹1,899</em></li>
+                <li><span class="dm-tx-ico">⛽</span><div><strong>Indian Oil</strong><small>Transport</small></div><em>-₹650</em></li>
+                <li><span class="dm-tx-ico">🎬</span><div><strong>BookMyShow</strong><small>Entertainment</small></div><em>-₹348</em></li>
+                <li><span class="dm-tx-ico">💡</span><div><strong>Electricity bill</strong><small>Utilities</small></div><em>-₹1,240</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

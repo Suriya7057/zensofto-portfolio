@@ -1,0 +1,171 @@
+<%- include('partials/head', { pageTitle: '', showLoader: true }) %>
+<%- include('partials/header', { currentPage: 'home' }) %>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-constellation" aria-hidden="true"><canvas id="constellation"></canvas></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="container hero-inner">
+      <span class="badge"><%= settings.hero.badge %></span>
+      <h1 class="hero-title">
+        <%= settings.hero.titlePre %><span class="gradient-text"><%= settings.hero.titleHighlight %></span><%= settings.hero.titlePost %>
+      </h1>
+      <p class="hero-sub">
+        <%= settings.hero.sub %>
+      </p>
+      <div class="hero-actions">
+        <a href="/contact" class="btn btn-primary">Start your project</a>
+        <a href="/projects" class="btn btn-ghost">View our work</a>
+      </div>
+    </div>
+    <div class="code-window" id="term-root" tabindex="0" aria-label="Zensofto interactive terminal. Press Tab or click a hint to explore commands.">
+      <div class="code-window-bar"><span></span><span></span><span></span><em>zensofto — interactive shell</em></div>
+      <div class="term-body" id="term-body" aria-live="polite"></div>
+      <div class="term-hints">
+        <button type="button" class="term-hint" data-cmd="help">help</button>
+        <button type="button" class="term-hint" data-cmd="stack">stack</button>
+        <button type="button" class="term-hint" data-cmd="process">process</button>
+        <button type="button" class="term-hint" data-cmd="projects">projects</button>
+        <button type="button" class="term-hint" data-cmd="deploy">deploy</button>
+        <button type="button" class="term-hint" data-cmd="clear">clear</button>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/marquee', { marqueeWords: marqueeStrip1, reverse: false }) %>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <% stats.forEach(function (s) { %>
+        <div class="stat">
+          <strong class="stat-value"><span class="counter" data-target="<%= s.value %>">0</span><%= s.suffix %></strong>
+          <span class="stat-label"><%= s.label %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Why Zensofto -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Zensofto</span>
+        <h2 class="section-title">The way we build is why <span class="gradient-text">clients stay</span></h2>
+        <p class="section-sub">Four promises we make on every single engagement — and keep.</p>
+      </div>
+      <div class="cards-grid">
+        <% whyUs.forEach(function (w) { %>
+          <div class="why-card card-hover">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <% if (w.icon === 'users') { %><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><% } %>
+                <% if (w.icon === 'calendar') { %><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/><% } %>
+                <% if (w.icon === 'clock') { %><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><% } %>
+                <% if (w.icon === 'heart') { %><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><% } %>
+              </svg>
+            </div>
+            <h3><%= w.title %></h3>
+            <p><%= w.description %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="manifesto-section">
+    <div class="container">
+      <div class="manifesto-band">
+        <div class="manifesto-glow"></div>
+        <span class="eyebrow">Our manifesto</span>
+        <h2 class="manifesto-lead">We ship before it's perfect.<br><span class="gradient-text">Then we keep shipping.</span></h2>
+        <p class="manifesto-body"><%= manifesto.body %></p>
+        <div class="manifesto-points">
+          <% manifesto.points.forEach(function (point) { %>
+            <span class="manifesto-point"><%= point %></span>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/marquee', { marqueeWords: marqueeStrip2, reverse: true }) %>
+
+  <!-- Tech stack -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our stack</span>
+        <h2 class="section-title">Technologies we <span class="gradient-text">work with</span></h2>
+      </div>
+      <div class="tech-cloud">
+        <% techStack.forEach(function (t) { %>
+          <span class="tech-chip"><%= t.name %></span>
+        <% }) %>
+        <span class="tech-chip tech-chip-more">and more...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we work</span>
+        <h2 class="section-title">A process that <span class="gradient-text">keeps you in control</span></h2>
+      </div>
+      <div class="process-grid">
+        <% processSteps.forEach(function (step) { %>
+          <div class="process-card">
+            <span class="process-number"><%= step.number %></span>
+            <h3><%= step.title %></h3>
+            <p><%= step.description %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Testimonials</span>
+        <h2 class="section-title">What our <span class="gradient-text">clients say</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <% testimonials.forEach(function (t) { %>
+          <figure class="testimonial-card">
+            <span class="testimonial-project"><%= t.projectName %></span>
+            <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 4.5C6 6.4 3.8 9.6 3.8 13.6c0 3 1.7 5.1 4.1 5.1 2 0 3.6-1.5 3.6-3.6 0-2-1.4-3.4-3.3-3.4-.3 0-.7.1-.8.1.4-2.2 2-4.1 3.9-5.2L9.6 4.5Zm9.9 0c-3.6 1.9-5.8 5.1-5.8 9.1 0 3 1.7 5.1 4.1 5.1 2 0 3.6-1.5 3.6-3.6 0-2-1.4-3.4-3.3-3.4-.3 0-.7.1-.8.1.4-2.2 2-4.1 3.9-5.2l-1.7-2.1Z"/></svg>
+            <blockquote>“<%= t.quote %>”</blockquote>
+            <figcaption>
+              <div class="avatar"><%= t.name.charAt(0) %></div>
+              <div>
+                <strong><%= t.name %></strong>
+                <span><%= t.role %></span>
+              </div>
+            </figcaption>
+          </figure>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-glow"></div>
+        <h2>Have an idea? Let's build it together.</h2>
+        <p>Tell us about your project and get a free consultation within 24 hours.</p>
+        <a href="/contact" class="btn btn-primary btn-lg">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

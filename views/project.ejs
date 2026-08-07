@@ -1,0 +1,84 @@
+<%- include('partials/head', { pageTitle: project.title }) %>
+<%- include('partials/header', { currentPage: 'projects' }) %>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <a href="/projects" class="back-link">← All projects</a>
+      <span class="eyebrow"><%= project.category %></span>
+      <h1 class="page-title"><%= project.title %></h1>
+      <p class="page-sub"><%= project.subtitle %></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="case-study">
+        <div class="case-hero" style="background: linear-gradient(135deg, <%= project.color %>22, transparent 60%), radial-gradient(circle at 80% 20%, <%= project.color %>33, transparent 50%);">
+          <span class="thumb-emoji thumb-emoji-lg">
+            <% if (project.id === 'finloom') { %>📈<% } %>
+            <% if (project.id === 'shopgrid') { %>🛒<% } %>
+            <% if (project.id === 'meditrack') { %>🏥<% } %>
+            <% if (project.id === 'evently') { %>🎟️<% } %>
+            <% if (project.id === 'cargoflow') { %>🚚<% } %>
+            <% if (project.id === 'brightlearn') { %>🎓<% } %>
+          </span>
+          <h2 class="thumb-brand thumb-brand-lg"><%= project.title %></h2>
+        </div>
+
+        <div class="case-meta">
+          <div class="case-meta-item">
+            <span>Category</span>
+            <strong><%= project.category %></strong>
+          </div>
+          <div class="case-meta-item">
+            <span>Stack</span>
+            <div class="case-stack">
+              <% project.stack.forEach(function (t) { %><span class="tech-chip"><%= t %></span><% }) %>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-overview">
+            <h2>The project</h2>
+            <p><%= project.description %></p>
+          </div>
+          <div class="case-highlights">
+            <h2>Key highlights</h2>
+            <ul class="feature-list">
+              <% project.highlights.forEach(function (h) { %>
+                <li><%= h %></li>
+              <% }) %>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-cta">
+          <h3>See it in action</h3>
+          <div class="case-cta-actions">
+            <a href="/demos/<%= project.id %>" class="btn btn-primary">View live demo ↗</a>
+            <a href="/contact" class="btn btn-outline">Have a similar project?</a>
+          </div>
+        </div>
+
+        <% if (testimonial) { %>
+          <figure class="case-testimonial">
+            <span class="testimonial-project"><%= testimonial.projectName %></span>
+            <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M9.6 4.5C6 6.4 3.8 9.6 3.8 13.6c0 3 1.7 5.1 4.1 5.1 2 0 3.6-1.5 3.6-3.6 0-2-1.4-3.4-3.3-3.4-.3 0-.7.1-.8.1.4-2.2 2-4.1 3.9-5.2L9.6 4.5Zm9.9 0c-3.6 1.9-5.8 5.1-5.8 9.1 0 3 1.7 5.1 4.1 5.1 2 0 3.6-1.5 3.6-3.6 0-2-1.4-3.4-3.3-3.4-.3 0-.7.1-.8.1.4-2.2 2-4.1 3.9-5.2l-1.7-2.1Z"/></svg>
+            <blockquote>“<%= testimonial.quote %>”</blockquote>
+            <figcaption>
+              <div class="avatar"><%= testimonial.name.charAt(0) %></div>
+              <div>
+                <strong><%= testimonial.name %></strong>
+                <span><%= testimonial.role %></span>
+              </div>
+            </figcaption>
+          </figure>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+</main>

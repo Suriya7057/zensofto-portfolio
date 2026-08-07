@@ -1,0 +1,19 @@
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="Zensofto home">
+      <img src="<%= settings.logoUrl %>" alt="Zensofto logo" class="brand-logo" />
+      <% if (settings.showWordmark) { %><span class="brand-name"><%= settings.brand.first %><em><%= settings.brand.em %></em></span><% } %>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="/" class="nav-link <%= currentPage === 'home' ? 'active' : '' %>">Home</a>
+      <a href="/services" class="nav-link <%= currentPage === 'services' ? 'active' : '' %>">Services</a>
+      <a href="/projects" class="nav-link <%= currentPage === 'projects' ? 'active' : '' %>">Projects</a>
+      <a href="/about" class="nav-link <%= currentPage === 'about' ? 'active' : '' %>">About</a>
+      <a href="/contact" class="nav-link <%= currentPage === 'contact' ? 'active' : '' %>">Contact</a>
+      <a href="/contact" class="btn btn-primary btn-sm nav-cta">Start a project</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
